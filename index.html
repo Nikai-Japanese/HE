@@ -3,19 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>リアル日本語＆日中の違い トークネタ集（10選）</title>
+  <title>ネイティブのリアル会話ネタ集（10選）</title>
   <style>
     :root {
-      --bg: #f6f7f9;
+      --bg: #f4f6f9;
       --card: #ffffff;
-      --text: #1f2937;
+      --text: #111827;
       --muted: #6b7280;
       --accent: #2563eb;
       --accent-soft: #eff6ff;
       --border: #e5e7eb;
       --tag-bg: #f3f4f6;
-      --speak-bg: #fffbeb;
-      --speak-border: #fcd34d;
+      --a-bg: #f8fafc;
+      --b-bg: #fffbeb;
+      --b-border: #fde68a;
       --base-font: 21px;
     }
 
@@ -29,7 +30,7 @@
       background: var(--bg);
       color: var(--text);
       font-size: var(--base-font);
-      line-height: 1.75;
+      line-height: 1.7;
     }
 
     header {
@@ -43,7 +44,7 @@
 
     .header-inner {
       width: 94%;
-      max-width: 1400px;
+      max-width: 1440px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -53,7 +54,7 @@
     }
 
     h1 {
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       margin: 0;
       font-weight: 700;
     }
@@ -90,22 +91,22 @@
 
     main {
       width: 94%;
-      max-width: 1400px;
-      margin: 22px auto 60px;
+      max-width: 1440px;
+      margin: 20px auto 60px;
     }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 32px 38px;
+      padding: 28px 36px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
@@ -114,7 +115,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       flex-wrap: wrap;
     }
 
@@ -122,80 +123,139 @@
       display: inline-block;
       background: var(--accent-soft);
       color: var(--accent);
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       font-weight: 700;
-      padding: 4px 14px;
+      padding: 3px 14px;
       border-radius: 999px;
     }
 
     .counter {
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
 
     .topic-title {
-      font-size: 1.45rem;
+      font-size: 1.4rem;
       font-weight: 700;
+      margin: 0 0 6px;
+      line-height: 1.35;
+    }
+
+    .situation {
       margin: 0 0 18px;
-      line-height: 1.4;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .dialogue-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .line {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .line.a {
+      background: var(--a-bg);
+    }
+
+    .line.b {
+      background: var(--b-bg);
+      border-color: var(--b-border);
+    }
+
+    .speaker {
+      font-weight: 800;
+      font-size: 0.85rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .line.a .speaker {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .line.b .speaker {
+      background: #fde68a;
+      color: #78350f;
+    }
+
+    .utterance {
+      margin: 0;
+      flex: 1;
+    }
+
+    .hidden-text .utterance {
+      filter: blur(7px);
+      user-select: none;
+    }
+
+    .hidden-text {
+      cursor: pointer;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .panel {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
     }
 
     .section-label {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--muted);
-      letter-spacing: 0.04em;
-      margin: 22px 0 8px;
-    }
-
-    .intro-box {
-      background: #f9fafb;
-      border-left: 5px solid var(--accent);
-      padding: 18px 22px;
-      border-radius: 0 10px 10px 0;
       margin: 0;
     }
 
-    .spoken-box {
-      background: var(--speak-bg);
-      border: 1px solid var(--speak-border);
-      border-radius: 12px;
-      padding: 18px 22px;
+    .panel ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.92rem;
     }
 
-    .spoken-box p {
-      margin: 8px 0;
+    .panel li {
+      margin-bottom: 6px;
     }
 
-    .spoken-box p:first-child {
-      margin-top: 0;
-    }
-
-    .spoken-box p:last-child {
-      margin-bottom: 0;
-    }
-
-    .hidden-text {
-      filter: blur(7px);
-      user-select: none;
-      cursor: pointer;
-    }
-
-    .questions-list {
-      margin: 8px 0 0;
-      padding-left: 24px;
-    }
-
-    .questions-list li {
-      margin-bottom: 10px;
+    .notes-hidden {
+      display: none;
     }
 
     .nav-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 22px;
+      margin-top: 20px;
       gap: 12px;
     }
 
@@ -219,7 +279,7 @@
 
     .index-item {
       text-align: left;
-      padding: 14px 16px;
+      padding: 12px 16px;
       border-radius: 10px;
       background: var(--card);
       border: 1px solid var(--border);
@@ -245,12 +305,12 @@
       line-height: 1.4;
     }
 
-    @media (max-width: 700px) {
+    @media (max-width: 900px) {
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
       .card {
         padding: 20px;
-      }
-      .topic-title {
-        font-size: 1.25rem;
       }
     }
   </style>
@@ -258,9 +318,9 @@
 <body>
   <header>
     <div class="header-inner">
-      <h1>リアル日本語＆日中の違い トークネタ集</h1>
+      <h1>ネイティブのリアル会話ネタ集</h1>
       <div class="controls-top">
-        <button id="toggleSpokenBtn" type="button">聞き取り用：リアルな一言を隠す</button>
+        <button id="toggleBlurBtn" type="button">耳だけで聞く：セリフにぼかし</button>
         <button id="fontSmallerBtn" type="button">A-</button>
         <button id="fontLargerBtn" type="button">A+</button>
       </div>
@@ -279,12 +339,12 @@
 
     <div class="nav-bar">
       <button id="prevBtn" type="button">← 前のネタ</button>
-      <button id="randomBtn" type="button">🎲 ランダムに出題</button>
+      <button id="randomBtn" type="button">🎲 ランダム</button>
       <button id="nextBtn" class="nav-btn-primary" type="button">次のネタ →</button>
     </div>
 
     <section aria-label="ネタ一覧">
-      <div class="section-label" style="margin-top: 34px;">ネタ一覧（クリックでジャンプ）</div>
+      <div class="section-label" style="margin-top: 30px;">ネタ一覧（クリックで切替）</div>
       <div class="index-grid" id="indexGrid"></div>
     </section>
   </main>
@@ -294,148 +354,238 @@
       {
         id: 1,
         category: "日中比較",
-        title: "人との距離の縮め方（「最初から仲良し」vs「じわじわ仲良し」）",
-        intro: "日本人と中国人の人付き合いでよく言われるのが、距離の縮め方の違いです。中国では会ってすぐに「友達」としてフランクに接し、助け合う関係になりやすい一方、日本では最初は丁寧な敬語から始まり、何度も会って少しずつ警戒心を解きながら親しくなる傾向があります。",
-        spoken: [
-          "A：「日本人って、最初壁があるっていうか、どこまで踏み込んでいいか探り探りなんだよね。」",
-          "B：「逆に中国の人って、一回仲良くなるとマジで家族みたいに面倒見てくれるじゃん？」"
+        title: "人との距離の縮め方（壁がある日本人 vs 一気に仲良くなる中国人）",
+        situation: "大学近くのカフェで、友達との付き合い方について雑談中",
+        dialogue: [
+          { s: "A", t: "てかさ、日本人って最初めっちゃ壁あるっていうか、敬語抜けるまで時間かかんない？" },
+          { s: "B", t: "あー、わかる！何回か飯行っても、まだちょっと様子見してる感あるよね。" },
+          { s: "A", t: "でしょ？でも中国の子って、一回仲良くなったらマジで兄弟みたいに面倒見てくれるじゃん？" },
+          { s: "B", t: "そうそう、距離の詰め方が全然違うんだよね。こっちは『どこまで踏み込んでいいんだろ』って探り探りなのにさ。" },
+          { s: "A", t: "まあ、日本人からすると『急にグイグイ来られるとちょっとビビる』ってのも本音なんだけどね（笑）。" },
+          { s: "B", t: "たしかに。慣れてくるとその適度な距離感がラクだったりもするしね。" }
+        ],
+        notes: [
+          "時間かかんない？ ＝ 時間かからない？（「ら」の撥音便化）",
+          "様子見してる感ある ＝ 様子を見ている印象がある",
+          "グイグイ来る ＝ 遠慮なく積極的に距離を詰めてくる"
         ],
         questions: [
-          "日本人の友達やクラスメイトと接していて、「壁があるな」と感じたことはある？",
-          "自分としては、最初は距離を置くスタイルと、最初からフランクに行くスタイル、どっちが楽？"
+          "日本人と話してて「まだ壁あるな〜」って感じる瞬間ある？",
+          "一気に距離を詰めるのと、じわじわ仲良くなるの、どっちが自分に合ってる？"
         ]
       },
       {
         id: 2,
         category: "日中比較",
-        title: "怒り方・不満の伝え方（「爆発する」vs「静かに距離を置く」）",
-        intro: "人間関係で不満が溜まったときの反応も、日中でかなり違いが出やすいポイントです。その場でハッキリ言い合ってスッキリ解決したいタイプと、表面上はニコニコしながら心の中で静かに距離を置き、ある日突然連絡を取らなくなる「フェードアウト型」では、すれ違いが起きがちです。",
-        spoken: [
-          "A：「日本人って、怒ってるときほど逆に敬語になったり、めっちゃ冷静になったりするんだよね。」",
-          "B：「言いたいこと言わずに黙って縁切るのって、ある意味一番怖くない？（笑）」"
+        title: "怒り方の違い（ハッキリ言う vs 静かにフェードアウト）",
+        situation: "サークルやバイト先の人間関係について話しているとき",
+        dialogue: [
+          { s: "A", t: "昨日バイト先でさ、先輩がめっちゃニコニコしながら『あ、それやっといて』って言ってきて逆に怖かったわ。" },
+          { s: "B", t: "うわ、出た！日本人ってガチで怒ってるときほど、声のトーン落ち着くし敬語になるよね。" },
+          { s: "A", t: "それな！言いたいことあんならその場で怒ってくれた方がよっぽどスッキリすんのに。" },
+          { s: "B", t: "ほんとそれ。一番怖いのは、何も言わずにニコニコしてて、気づいたら連絡切られてるパターンだわ。" },
+          { s: "A", t: "フェードアウトってやつね。あれやられると『俺なんかやらかした？』ってずっとモヤモヤするもん。" },
+          { s: "B", t: "空気壊したくないからって我慢しすぎて、結局いきなり爆発するか消えるかなんだよね。" }
+        ],
+        notes: [
+          "ガチで ＝ 本気で / マジで",
+          "スッキリすんのに ＝ スッキリするのに（「るの」→「んの」）",
+          "やらかした ＝ 失敗した / 怒らせるようなことをした"
         ],
         questions: [
-          "日本のドラマや日常で、「この人、実は怒ってるな」って空気で気づいたことはある？",
-          "ケンカや意見がぶつかったとき、言い合って解決するのと、時間を置いて落ち着くの、どっちが多い？"
+          "「あ、この人実は怒ってるな」って空気で気づいたことある？",
+          "不満があるとき、その場で言うタイプ？それとも黙って距離置くタイプ？"
         ]
       },
       {
         id: 3,
         category: "日中比較",
-        title: "「迷惑をかけない」vs「お互い様・頼り合い」",
-        intro: "日本の家庭では小さい頃から「人に迷惑をかけてはいけない」と厳しく教えられます。そのため、困っていても一人で抱え込みがちですが、中国では「困ったときは頼るのが当たり前、その代わり相手が困っていたら全力で助ける」というお互い様の精神が強く根付いています。",
-        spoken: [
-          "A：「日本人は『すみません』が口癖すぎて、感謝するときまで『すみません』って言っちゃうんだよね。」",
-          "B：「頼られるほうが嬉しいって人もいるのに、遠慮しすぎちゃうとこあるかも。」"
+        title: "『すみません』の連発と、頼り合いの感覚",
+        situation: "重い荷物を持ってあげたときのやり取りから",
+        dialogue: [
+          { s: "A", t: "さっき駅でさ、キャリーケース運ぶの手伝ったら『すみません、すみません』って3回も言われたわ。" },
+          { s: "B", t: "あー、日本人って感謝するときも『ありがとう』より先に『すみません』が出ちゃうんだよね。" },
+          { s: "A", t: "いや、こっちは全然苦じゃないのに、なんか悪いことした気分になるじゃん？" },
+          { s: "B", t: "わかるー。『迷惑かけちゃダメ』って刷り込まれてるから、人に頼るのにめっちゃ罪悪感あるんだよ。" },
+          { s: "A", t: "中国だと『困ったときはお互い様』って感じで、もっと気軽に頼り合うのにね。" },
+          { s: "B", t: "そうそう。頼られた方が嬉しいって場面もいっぱいあんのに、遠慮しすぎなんだよね。" }
+        ],
+        notes: [
+          "苦じゃない ＝ 全然大変じゃない / 嫌じゃない",
+          "刷り込まれてる ＝ 小さい頃から頭に叩き込まれている",
+          "いっぱいあんのに ＝ いっぱいあるのに"
         ],
         questions: [
-          "日本に来てから、「そんなに遠慮しなくてもいいのに！」と思った場面はある？",
-          "友達や同僚に頼みごとをするとき、日本と中国で言い方や気を使うポイントは違う？"
+          "日本人に「そんなに遠慮しなくていいのに！」って思ったことある？",
+          "友達に頼みごとするの、日本だとちょっと気を使う？"
         ]
       },
       {
         id: 4,
         category: "日中比較",
-        title: "メンツ（面子）と「空気」の守り方",
-        intro: "中国では個人のプライドや「メンツ」をとても大切にしますが、日本では個人のメンツよりも「その場の調和（空気）」が優先されることが多いです。そのため、自分が正しいと思っていても、場の流れを乱さないためにあえて一歩引いたり、周りに合わせたりする場面がよく見られます。",
-        spoken: [
-          "A：「『正論だけど、今それ言わなくてもよくない？』ってなるのが日本っぽいよね。」",
-          "B：「周りに合わせすぎて、結局みんなが本音を言わないまま決まっちゃうこともよくある。」"
+        title: "メンツより『場の空気』を優先する日本人",
+        situation: "大学のゼミやグループワークが終わったあと",
+        dialogue: [
+          { s: "A", t: "今日のグループワーク、みんな意見あんのに誰も最初に手挙げないの、あれ何なの？（笑）" },
+          { s: "B", t: "いやー、わかるけどさ、一人だけ目立って『あいつ張り切ってるな』って思われるの嫌なんだよ。" },
+          { s: "A", t: "でも、間違ってることでも『まあいっか』で流しちゃうの、ちょっともったいなくない？" },
+          { s: "B", t: "たしかに。『正論だけど、今それ言うと空気悪くなるしなー』ってブレーキかかっちゃうんだよね。" },
+          { s: "A", t: "個人のメンツとか主張より、とにかく全員が波風立たずに終わるほうが大事ってことか。" },
+          { s: "B", t: "そう！みんなが納得してるかより、場が荒れないことが最優先って感じ。" }
+        ],
+        notes: [
+          "意見あんのに ＝ 意見があるのに",
+          "ブレーキかかっちゃう ＝ 我慢して止めてしまう",
+          "波風立たずに ＝ トラブルや対立が起きずに"
         ],
         questions: [
-          "日本の授業やグループワークで、「みんな意見を言わないな」と感じたことはある？",
-          "「自分の面子を守ること」と「場の空気を守ること」、どういう場面で一番違いを感じる？"
+          "日本の大学の授業やグループで「みんな本音言わないな」って思ったことある？",
+          "空気を読んで合わせるのと、自分の意見を通すの、どっちが大事だと思う？"
         ]
       },
       {
         id: 5,
         category: "大阪・関西",
-        title: "大阪の「ボケとツッコミ」と会話のテンポ",
-        intro: "大阪の人の会話は、東京などの標準語圏と比べてもテンポが速く、冗談（ボケ）に対して素早く反応する（ツッコむ）コミュニケーションが日常的です。真面目な話の途中でも、ちょっとした笑いを入れたり、自虐ネタで場を和ませたりするのが「サービス精神」とされています。",
-        spoken: [
-          "A：「大阪の人って、話にオチがないと『で、結局どうなったん？』ってすぐ聞いてくるよね（笑）。」",
-          "B：「ボケたのにスルーされると、めっちゃ気まずい空気流れるんだよね。」"
+        title: "大阪の会話テンポと『ボケ・ツッコミ』の洗礼",
+        situation: "大阪の居酒屋やバイト先で地元の人と話したあと",
+        dialogue: [
+          { s: "A", t: "大阪のバイト先の人さ、喋るスピード速すぎて半分くらい何言ってんのか分かんないんだけど！" },
+          { s: "B", t: "あー、しかも話の途中にすぐボケ入れてくるから、真面目に聞いてると置いてかれるよね（笑）。" },
+          { s: "A", t: "そう！こっちが『え、どういう意味ですか？』って真顔で聞いたら、『いやボケやがな！』ってツッコまれたわ。" },
+          { s: "B", t: "最高じゃん（笑）。大阪の人って、話にオチがないと『で、結局どうなったん？』ってすぐ急かしてくるしね。" },
+          { s: "A", t: "標準語の教科書と全然テンポが違うから、最初は頭フル回転でめっちゃ疲れるわ。" },
+          { s: "B", t: "でも慣れたら一番喋りやすいよ。変に気取らなくていいし、ノリでなんとかなるから。" }
+        ],
+        notes: [
+          "置いてかれる ＝ 話についていけなくなる",
+          "ボケやがな ＝ 冗談だよ（関西の定番ツッコミ）",
+          "急かしてくる ＝ 早く結論を言うように促してくる"
         ],
         questions: [
-          "大阪に住んでいて、地元の人の話すスピードやノリに圧倒されたことはある？",
-          "中国にも「ツッコミ（吐槽）」って言葉があるけど、大阪のツッコミと似てるところはある？"
+          "大阪に住んでて、地元の人の早口やノリに圧倒されたことある？",
+          "中国の「吐槽（ツッコミ）」と、大阪のツッコミって似てる？違う？"
         ]
       },
       {
         id: 6,
         category: "大阪・関西",
-        title: "大阪と京都の「ちょっとしたライバル関係・気質の違い」",
-        intro: "大阪に住んで京都の学校に通っていると、同じ関西でも二つの街の雰囲気がまったく違うことに気づきます。商人の街でフランク・現実的な大阪に対し、千年の都である京都はプライドが高く、言葉遣いも遠回しで上品な印象を持たれることが多く、お互いの気質の違いは関西人の定番ネタです。",
-        spoken: [
-          "A：「電車で30〜40分しか離れてないのに、街の空気も人の喋り方も全然違くない？」",
-          "B：「京都の人の『ぶぶ漬け（お茶漬け）でもどうどす？』みたいな遠回し表現って、実際あるのかな？」"
+        title: "大阪と京都の空気の違い（通学あるある）",
+        situation: "大阪から京都の学校に通っている日常の感覚について",
+        dialogue: [
+          { s: "A", t: "毎日大阪から京都まで通ってるとさ、電車降りた瞬間から街の空気ガラッと変わんない？" },
+          { s: "B", t: "めっちゃ変わる！大阪はガヤガヤしてて距離近いけど、京都はなんかお上品っていうか落ち着いてるよね。" },
+          { s: "A", t: "そうそう。京都の友達って、ちょっと遠回しに褒めてきたり断ってきたりするから、裏の意味考えちゃう（笑）。" },
+          { s: "B", t: "出た、京都の遠回し表現！『すごいですね〜』が本心なのか皮肉なのか一瞬迷うやつね。" },
+          { s: "A", t: "その点、大阪は『これめっちゃええやん！』『いや、それはアカンやろ』ってストレートだから分かりやすいわ。" },
+          { s: "B", t: "電車で40分しか離れてないのに、ここまでキャラ違うの面白いよね。" }
+        ],
+        notes: [
+          "ガラッと変わんない？ ＝ 完全に変わらない？",
+          "その点 ＝ それに対して / それに比べて",
+          "キャラ違う ＝ 性格や雰囲気が違う"
         ],
         questions: [
-          "大阪で生活しているときと、京都の学校にいるときで、街や人の雰囲気の違いを感じる？",
-          "大阪と京都、自分としてはどっちの街の空気のほうが合ってると思う？"
+          "大阪の生活と京都の学校、人の雰囲気や喋り方の違い感じる？",
+          "自分としては大阪のノリと京都の雰囲気、どっちのほうが居心地いい？"
         ]
       },
       {
         id: 7,
         category: "大阪・関西",
-        title: "大阪の「コスパ・値切り文化」と現実主義",
-        intro: "大阪では「高いものを買って自慢する」よりも、「こんなに安く買えた！」と自慢するほうが褒められる文化があります。買い物をするときも「これ、もうちょっと安くならへん？」と冗談半分で聞いてみたり、値段と質のバランス（コスパ）をシビアに見たりする現実的な感覚が根付いています。",
-        spoken: [
-          "A：「大阪のおばちゃんに『その服いいね！』って言うと、100%『これ〇〇円でめっちゃ安かってん！』って値段教えてくれる（笑）。」",
-          "B：「安く買えた自慢、中国の人も結構好きじゃない？」"
+        title: "大阪の『安く買えた自慢』と現実主義",
+        situation: "買い物やご飯のコスパについて話しているとき",
+        dialogue: [
+          { s: "A", t: "昨日さ、商店街で服見てたら、横のおばちゃんに『それめっちゃ安いで！私なんか半額で買うたわ』って話しかけられた。" },
+          { s: "B", t: "あるある（笑）。大阪って『高く買った自慢』より『いかに安くゲットしたか』のほうが偉い文化だからね。" },
+          { s: "A", t: "東京とかだと値段の話するのちょっと下品ってイメージあるけど、大阪は全然オープンだよね。" },
+          { s: "B", t: "むしろ『これいくらに見える？実は500円！』『えー、マジで！？買い物上手やな！』までがセットだから。" },
+          { s: "A", t: "なんかその感覚、中国の人の現実的な金銭感覚にちょっと近いかも。" },
+          { s: "B", t: "たしかに！見栄張るより、お得に良いもの手に入れたほうが賢いって考え方だよね。" }
+        ],
+        notes: [
+          "買うたわ ＝ 買ったよ（関西のウ音便）",
+          "〜までがセット ＝ そこまでが一連の流れ・定番",
+          "見栄張る ＝ 実際以上によく見せようとする"
         ],
         questions: [
-          "大阪の商店街やお店で、店員さんとフランクに話したり、おまけしてもらったりしたことはある？",
-          "「安くて良いものを自慢する」感覚って、中国の人の金銭感覚とも似てると思う？"
+          "大阪のお店や商店街で、店員さんやお客さんとフランクに話したことある？",
+          "「安く買えた自慢」、中国の友達同士でもよくやる？"
         ]
       },
       {
         id: 8,
         category: "大阪・関西",
-        title: "大阪の「歩くスピード・エスカレーター・せっかち文化」",
-        intro: "大阪の中心部を歩いていると、とにかく人の歩くスピードが速く、信号が青に変わる瞬間からダッシュし始める人も珍しくありません。エスカレーターでは東京とは逆で「右側に立ち、左側を空ける」ルールになっており、街全体に「時間を無駄にしたくない」というせっかちな空気が流れています。",
-        spoken: [
-          "A：「大阪の駅って、みんな早歩きすぎてちょっと立ち止まると邪魔になりそうじゃない？」",
-          "B：「エスカレーターの右立ち、京都に行くと急に左立ちの人も混ざってきてカオスになるよね。」"
+        title: "大阪のせっかち文化（歩くスピード＆エスカレーター）",
+        situation: "梅田や難波の駅を歩いているときの感覚",
+        dialogue: [
+          { s: "A", t: "梅田の地下街ってさ、みんな歩くの速すぎて、ちょっと立ち止まってスマホ見ようとしたら轢かれそうになるわ。" },
+          { s: "B", t: "わかる（笑）。信号が青になる0.5秒前くらいからもうフライングで歩き出してる人いるもんね。" },
+          { s: "A", t: "あとエスカレーター右立ちじゃん？京都の駅行くと急に左立ちの人も混ざってて、毎回一瞬迷うんだよね。" },
+          { s: "B", t: "大阪は『1秒でも早く移動したい』って空気がすごいから、レジの待ち時間とかもみんなイライラしがちだし。" },
+          { s: "A", t: "でもその割に、道聞いたら立ち止まってめっちゃ親切に教えてくれるのが不思議だわ。" },
+          { s: "B", t: "せっかちだけどおせっかい焼きっていう、あのギャップが大阪っぽいよね。" }
+        ],
+        notes: [
+          "轢かれそう ＝ ぶつかられそう（大げさな比喩）",
+          "その割に ＝ それなのに / 意外にも",
+          "おせっかい焼き ＝ 頼まれていなくても世話を焼きたがる人"
         ],
         questions: [
-          "大阪の人の「せっかちさ」や歩くスピード、最初はびっくりした？",
-          "中国の都市と比べても、大阪の街のテンポは速いと感じる？"
+          "大阪の人の歩くスピードやせっかちさ、最初びっくりした？",
+          "中国の都市と比べても、大阪のテンポは速いと思う？"
         ]
       },
       {
         id: 9,
         category: "リアル口語",
-        title: "コンビニ新商品と「微妙なニュアンス」のぼかし方",
-        intro: "日本のコンビニは毎週のように新商品が発売されます。SNSで話題になったスイーツやドリンクをすぐに試す人も多く、休憩時間には「あれ食べた？」「美味しかった？」という雑談がよく生まれます。ただ、あまり美味しくなくてもハッキリ否定せず、言葉をぼかす表現がよく使われます。",
-        spoken: [
-          "A：「昨日やっと見つけて買ったんだけどさ、ぶっちゃけ期待しすぎた感あるわ。」",
-          "B：「甘いっちゃ甘いんだけど、値段の割には普通っていうか…一回食べればいいかなって感じ。」"
+        title: "コンビニ新商品の感想（ハッキリ『まずい』と言わない技術）",
+        situation: "SNSで話題のコンビニスイーツを一緒に食べたあと",
+        dialogue: [
+          { s: "A", t: "どう？SNSでバズってたあの新作スイーツ、食べてみた？" },
+          { s: "B", t: "んー、まあ…美味しいっちゃ美味しいんだけど、ぶっちゃけ期待しすぎた感あるわ。" },
+          { s: "A", t: "あー、そういう感じか（笑）。つまりリピはなしってことね。" },
+          { s: "B", t: "そうそう。不味くはないんだけど、300円出すなら普通のプリンでよくね？ってなっちゃった。" },
+          { s: "A", t: "わかった、じゃあ俺はわざわざ探してまで買わなくていいかな。見かけたら買うくらいにしとく。" },
+          { s: "B", t: "うん、それが無難だと思う。話題作りに1回食べれば十分ってレベル。" }
+        ],
+        notes: [
+          "バズってた ＝ SNSで話題になっていた",
+          "美味しいっちゃ美味しい ＝ 美味しいと言えば美味しい（微妙な評価）",
+          "リピはなし ＝ リピート（もう一回買うこと）はない"
         ],
         questions: [
-          "最近日本のコンビニやスーパーで買って、当たりだったもの・ハズレだったものある？",
-          "中国と日本で、商品のレビューや感想を言うときの表現って違うと感じる？"
+          "最近日本のコンビニやスーパーで買って「期待ハズレだったな〜」ってものある？",
+          "美味しくなかったとき、中国語だと友達にどんな言い方する？"
         ]
       },
       {
         id: 10,
         category: "リアル口語",
-        title: "約束の曖昧さ（「行けたら行く」と「〜とく」の会話）",
-        intro: "日本人と遊びや食事の約束をするとき、すぐにはっきり「行く・行かない」を決めないことがあります。スケジュールが未定のときだけでなく、少し迷っているときや遠回しに断りたいときにも、「行けたら行く」「ちょっと考えとく」のような柔らかい表現が使われます。",
-        spoken: [
-          "A：「来週の金曜、みんなで飲み行こうって話になってんだけど、来れそう？」",
-          "B：「ちょっと今シフト出てなくて分かんないんだよね。多分、行けたとしても遅れて行く感じになるかも。」"
+        title: "飲み会の誘いと『行けたら行く』のリアル",
+        situation: "来週の予定をLINEや立ち話で調整している場面",
+        dialogue: [
+          { s: "A", t: "来週の金曜、みんなで飲み行こうって話になってんだけど、来れそう？" },
+          { s: "B", t: "うわ、金曜かー。ちょっと今バイトのシフト出てなくて、まだ分かんないんだよね。" },
+          { s: "A", t: "そっか。じゃあシフト分かり次第でいいから、グループに投げてよ。" },
+          { s: "B", t: "りょーかい。でも多分、行けたとしても20時すぎに途中合流って感じになるかも。" },
+          { s: "A", t: "全然いいよ！適当に途中から来て。あ、でも厳しそうだったら無理しなくていいからね。" },
+          { s: "B", t: "ありがと！なんとか調整してみるわ。" }
+        ],
+        notes: [
+          "なってんだけど ＝ なっているのだけど",
+          "グループに投げて ＝ グループLINEに連絡を送って",
+          "りょーかい ＝ 了解（友達同士の軽い返事）"
         ],
         questions: [
-          "日本人の友達やクラスメイトと約束するとき、「ちょっと曖昧だな」と思ったことはある？",
-          "「行けたら行く」って言われたとき、実際はどのくらいの確率で来ると思う？"
+          "日本人の友達と約束するとき、「これ来る気あるのかな？」って迷ったことある？",
+          "「行けたら行く」って言われたら、実際は何％くらいの確率で来ると思う？"
         ]
       }
     ];
 
     let currentCategory = "all";
     let currentIndex = 0;
-    let hideSpoken = false;
+    let blurMode = false;
     let fontSize = 21;
 
     const topicCard = document.getElementById("topicCard");
@@ -444,7 +594,7 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const randomBtn = document.getElementById("randomBtn");
-    const toggleSpokenBtn = document.getElementById("toggleSpokenBtn");
+    const toggleBlurBtn = document.getElementById("toggleBlurBtn");
     const fontSmallerBtn = document.getElementById("fontSmallerBtn");
     const fontLargerBtn = document.getElementById("fontLargerBtn");
 
@@ -460,7 +610,7 @@
       if (currentIndex < 0) currentIndex = list.length - 1;
 
       const item = list[currentIndex];
-      const blurClass = hideSpoken ? "hidden-text" : "";
+      const blurClass = blurMode ? "hidden-text" : "";
 
       topicCard.innerHTML = `
         <div class="card-meta">
@@ -468,27 +618,58 @@
           <span class="counter">ネタ #${item.id}（${currentIndex + 1} / ${list.length}）</span>
         </div>
         <h2 class="topic-title">${item.title}</h2>
+        <p class="situation">場面：${item.situation}</p>
 
-        <div class="section-label">話題提供（1段落）</div>
-        <p class="intro-box">${item.intro}</p>
-
-        <div class="section-label">ネイティブのリアルな一言（早口・口語）</div>
-        <div class="spoken-box ${blurClass}" id="spokenBox" title="${hideSpoken ? "クリックで表示" : ""}">
-          ${item.spoken.map((line) => `<p>${line}</p>`).join("")}
+        <div class="dialogue-list ${blurClass}" id="dialogueList" title="${blurMode ? "クリックで文字を表示" : ""}">
+          ${item.dialogue
+            .map(
+              (d) => `
+              <div class="line ${d.s.toLowerCase()}">
+                <span class="speaker">${d.s}</span>
+                <p class="utterance">${d.t}</p>
+              </div>
+            `
+            )
+            .join("")}
         </div>
 
-        <div class="section-label">広げる質問</div>
-        <ul class="questions-list">
-          ${item.questions.map((q) => `<li>${q}</li>`).join("")}
-        </ul>
+        <div class="bottom-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <p class="section-label">口語・崩れポイント</p>
+              <button type="button" id="toggleNotesBtn" style="padding: 3px 10px; font-size: 0.78rem;">隠す</button>
+            </div>
+            <ul id="notesList">
+              ${item.notes.map((n) => `<li>${n}</li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <p class="section-label">そのまま広げる質問</p>
+            </div>
+            <ul>
+              ${item.questions.map((q) => `<li>${q}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
       `;
 
-      const spokenBox = document.getElementById("spokenBox");
-      if (hideSpoken && spokenBox) {
-        spokenBox.addEventListener("click", () => {
-          hideSpoken = false;
-          updateSpokenButton();
+      const dialogueList = document.getElementById("dialogueList");
+      if (blurMode && dialogueList) {
+        dialogueList.addEventListener("click", () => {
+          blurMode = false;
+          updateBlurButton();
           renderCard();
+        });
+      }
+
+      const toggleNotesBtn = document.getElementById("toggleNotesBtn");
+      const notesList = document.getElementById("notesList");
+      if (toggleNotesBtn && notesList) {
+        toggleNotesBtn.addEventListener("click", () => {
+          const hidden = notesList.classList.toggle("notes-hidden");
+          toggleNotesBtn.textContent = hidden ? "見る" : "隠す";
         });
       }
 
@@ -516,11 +697,11 @@
       });
     }
 
-    function updateSpokenButton() {
-      toggleSpokenBtn.textContent = hideSpoken
-        ? "聞き取り用：リアルな一言を表示"
-        : "聞き取り用：リアルな一言を隠す";
-      toggleSpokenBtn.classList.toggle("active", hideSpoken);
+    function updateBlurButton() {
+      toggleBlurBtn.textContent = blurMode
+        ? "耳だけで聞く：セリフを表示"
+        : "耳だけで聞く：セリフにぼかし";
+      toggleBlurBtn.classList.toggle("active", blurMode);
     }
 
     filterBar.querySelectorAll("button").forEach((btn) => {
@@ -552,9 +733,9 @@
       renderCard();
     });
 
-    toggleSpokenBtn.addEventListener("click", () => {
-      hideSpoken = !hideSpoken;
-      updateSpokenButton();
+    toggleBlurBtn.addEventListener("click", () => {
+      blurMode = !blurMode;
+      updateBlurButton();
       renderCard();
     });
 
