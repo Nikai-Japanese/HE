@@ -36,15 +36,15 @@
     header {
       background: var(--card);
       border-bottom: 1px solid var(--border);
-      padding: 14px 24px;
+      padding: 12px 24px;
       position: sticky;
       top: 0;
-      z-index: 10;
+      z-index: 20;
     }
 
     .header-inner {
-      width: 94%;
-      max-width: 1440px;
+      width: 96%;
+      max-width: 1600px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -69,7 +69,7 @@
     button {
       font: inherit;
       font-size: 0.85rem;
-      padding: 8px 14px;
+      padding: 7px 13px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--card);
@@ -89,24 +89,99 @@
       font-weight: 600;
     }
 
-    main {
-      width: 94%;
-      max-width: 1440px;
-      margin: 20px auto 60px;
+    /* 左右2カラムレイアウト */
+    .layout {
+      width: 96%;
+      max-width: 1600px;
+      margin: 18px auto 50px;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+
+    /* 左側：縦リスト（サイドバー） */
+    .sidebar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      position: sticky;
+      top: 72px;
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
     }
 
     .filter-bar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-bar button {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .list-item {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .list-item:hover {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
+
+    .list-item.current {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      box-shadow: inset 4px 0 0 var(--accent);
+    }
+
+    .list-meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .list-item.current .list-meta {
+      color: var(--accent);
+    }
+
+    .list-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    /* 右側：メイン会話カード */
+    .content-area {
+      min-width: 0;
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 28px 36px;
+      padding: 28px 34px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
@@ -255,7 +330,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 20px;
+      margin-top: 18px;
       gap: 12px;
     }
 
@@ -270,42 +345,14 @@
       background: #1d4ed8;
     }
 
-    .index-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-
-    .index-item {
-      text-align: left;
-      padding: 12px 16px;
-      border-radius: 10px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .index-item.current {
-      border-color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    .index-num {
-      font-size: 0.78rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .index-name {
-      font-size: 0.92rem;
-      font-weight: 600;
-      line-height: 1.4;
-    }
-
-    @media (max-width: 900px) {
+    @media (max-width: 960px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        position: static;
+        max-height: none;
+      }
       .bottom-grid {
         grid-template-columns: 1fr;
       }
@@ -327,27 +374,29 @@
     </div>
   </header>
 
-  <main>
-    <div class="filter-bar" id="filterBar">
-      <button class="active" data-cat="all" type="button">すべて（10）</button>
-      <button data-cat="日中比較" type="button">日中比較</button>
-      <button data-cat="大阪・関西" type="button">大阪・関西</button>
-      <button data-cat="リアル口語" type="button">リアル口語</button>
-    </div>
+  <div class="layout">
+    <!-- 左側：縦リスト -->
+    <aside class="sidebar" aria-label="ネタ一覧">
+      <div class="filter-bar" id="filterBar">
+        <button class="active" data-cat="all" type="button">すべて（10）</button>
+        <button data-cat="日中比較" type="button">日中比較</button>
+        <button data-cat="大阪・関西" type="button">大阪・関西</button>
+        <button data-cat="リアル口語" type="button">リアル口語</button>
+      </div>
+      <div class="topic-list" id="topicList"></div>
+    </aside>
 
-    <article class="card" id="topicCard"></article>
+    <!-- 右側：メイン会話表示 -->
+    <main class="content-area">
+      <article class="card" id="topicCard"></article>
 
-    <div class="nav-bar">
-      <button id="prevBtn" type="button">← 前のネタ</button>
-      <button id="randomBtn" type="button">🎲 ランダム</button>
-      <button id="nextBtn" class="nav-btn-primary" type="button">次のネタ →</button>
-    </div>
-
-    <section aria-label="ネタ一覧">
-      <div class="section-label" style="margin-top: 30px;">ネタ一覧（クリックで切替）</div>
-      <div class="index-grid" id="indexGrid"></div>
-    </section>
-  </main>
+      <div class="nav-bar">
+        <button id="prevBtn" type="button">← 前のネタ</button>
+        <button id="randomBtn" type="button">🎲 ランダム</button>
+        <button id="nextBtn" class="nav-btn-primary" type="button">次のネタ →</button>
+      </div>
+    </main>
+  </div>
 
   <script>
     const TOPICS = [
@@ -589,7 +638,7 @@
     let fontSize = 21;
 
     const topicCard = document.getElementById("topicCard");
-    const indexGrid = document.getElementById("indexGrid");
+    const topicList = document.getElementById("topicList");
     const filterBar = document.getElementById("filterBar");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
@@ -673,26 +722,25 @@
         });
       }
 
-      renderIndex(list);
+      renderSidebarList(list);
     }
 
-    function renderIndex(list) {
-      indexGrid.innerHTML = list
+    function renderSidebarList(list) {
+      topicList.innerHTML = list
         .map(
           (item, idx) => `
-          <button type="button" class="index-item ${idx === currentIndex ? "current" : ""}" data-idx="${idx}">
-            <span class="index-num">#${item.id} · ${item.category}</span>
-            <span class="index-name">${item.title}</span>
+          <button type="button" class="list-item ${idx === currentIndex ? "current" : ""}" data-idx="${idx}">
+            <span class="list-meta">#${item.id} · ${item.category}</span>
+            <span class="list-title">${item.title}</span>
           </button>
         `
         )
         .join("");
 
-      indexGrid.querySelectorAll(".index-item").forEach((btn) => {
+      topicList.querySelectorAll(".list-item").forEach((btn) => {
         btn.addEventListener("click", () => {
           currentIndex = Number(btn.dataset.idx);
           renderCard();
-          window.scrollTo({ top: 0, behavior: "smooth" });
         });
       });
     }
