@@ -39,18 +39,32 @@
       line-height: 1.75;
     }
 
-    body.show-ruby rt {
-      display: ruby-text;
+    /* クリック対象のN1以上・難しめ漢字 */
+    .ruby-tap {
+      cursor: pointer;
+      border-bottom: 1px dashed rgba(37, 99, 235, 0.45);
+      border-radius: 3px;
+      transition: background-color 0.15s ease;
     }
 
-    body:not(.show-ruby) rt {
+    .ruby-tap:hover {
+      background-color: rgba(37, 99, 235, 0.1);
+    }
+
+    .ruby-tap rt {
       display: none;
+      font-size: 0.56em;
+      color: var(--accent);
+      font-weight: 700;
     }
 
-    rt {
-      font-size: 0.55em;
-      color: #4b5563;
-      font-weight: 600;
+    .ruby-tap.revealed {
+      background-color: rgba(37, 99, 235, 0.12);
+      border-bottom-color: var(--accent);
+    }
+
+    .ruby-tap.revealed rt {
+      display: ruby-text;
     }
 
     body.resizing {
@@ -431,7 +445,7 @@
     <div class="header-inner">
       <h1>ネイティブのリアル会話ネタ集</h1>
       <div class="controls-top">
-        <button id="toggleRubyBtn" type="button">ルビ：表示</button>
+        <button id="revealAllRubyBtn" type="button">難読ルビ：すべて開く</button>
         <button id="toggleBlurBtn" type="button">耳だけで聞く：セリフにぼかし</button>
         <button id="fontSmallerBtn" type="button">A-</button>
         <button id="fontLargerBtn" type="button">A+</button>
@@ -700,238 +714,52 @@
       }
     ];
 
-    // よく使う漢字のルビ辞書（必要に応じて追加・変更可能）
-    const RUBY_DICT = {
-      "人": "ひと",
-      "距離": "きょり",
-      "縮": "ちぢ",
-      "方": "かた",
-      "壁": "かべ",
-      "日本人": "にほんじん",
-      "一気": "いっき",
-      "仲良": "なかよ",
-      "中国人": "ちゅうごくじん",
-      "怒り方": "おこりかた",
-      "違": "ちが",
-      "静": "しず",
-      "連発": "れんぱつ",
-      "頼り合い": "たよりあい",
-      "感覚": "かんかく",
-      "空気": "くうき",
-      "優先": "ゆうせん",
-      "会話": "かいわ",
-      "洗礼": "せんれい",
-      "通学": "つうがく",
-      "安": "やす",
-      "買": "か",
-      "自慢": "じまん",
-      "現実主義": "げんじつしゅぎ",
-      "文化": "ぶんか",
-      "歩": "ある",
-      "新商品": "しんしょうひん",
-      "感想": "かんそう",
-      "技術": "ぎじゅつ",
-      "飲": "の",
-      "飲み会": "のみかい",
-      "誘": "さそ",
-      "行けたら": "い",
-      "行く": "い",
-      "大学": "だいがく",
-      "近": "ちか",
-      "友達": "ともだち",
-      "付": "つ",
-      "雑談中": "ざつだんちゅう",
-      "最初": "さいしょ",
-      "敬語": "けいご",
-      "抜": "ぬ",
-      "時間": "じかん",
-      "何回": "なんかい",
-      "飯": "めし",
-      "様子見": "ようすみ",
-      "一回": "いっかい",
-      "兄弟": "きょうだい",
-      "面倒": "めんどう",
-      "見": "み",
-      "詰": "つ",
-      "方": "ほう",
-      "全然": "ぜんぜん",
-      "踏": "ふ",
-      "込": "こ",
-      "探り探り": "さぐりさぐり",
-      "急": "きゅう",
-      "来られると": "こられると",
-      "本音": "ほんね",
-      "慣": "な",
-      "適度な": "てきどな",
-      "昨日": "きのう",
-      "先": "さき",
-      "先輩": "せんぱい",
-      "言": "い",
-      "逆": "ぎゃく",
-      "怖かった": "こわかった",
-      "怒ってるとき": "おこってるとき",
-      "声": "こえ",
-      "落": "お",
-      "言いたいこと": "いいたいこと",
-      "場": "ば",
-      "一番": "いちばん",
-      "何": "なに",
-      "気付": "きづ",
-      "気付いたら": "きづいたら",
-      "連絡": "れんらく",
-      "切られてる": "きられてる",
-      "我慢": "がまん",
-      "突然": "とつぜん",
-      "爆発": "ばくはつ",
-      "消える": "きえる",
-      "駅": "えき",
-      "運ぶ": "はこぶ",
-      "手伝ったら": "てつだったったら",
-      "言われた": "いわれた",
-      "感謝": "かんしゃ",
-      "出ちゃう": "でちゃう",
-      "苦": "く",
-      "悪": "わる",
-      "気分": "きぶん",
-      "迷惑": "めいわく",
-      "刷り込まれてる": "すりこまれてる",
-      "頼る": "たよる",
+    // N1レベル以上・ちょっと難しめ／引っかかりやすい漢字語彙だけ厳選
+    const HARD_RUBY_DICT = {
+      "刷り込": "すりこ",
       "罪悪感": "ざいあくかん",
-      "困ったとき": "こまったとき",
-      "お互い様": "おたがいさま",
-      "気軽": "きがる",
-      "頼られた方": "たよられたほう",
-      "嬉": "うれ",
-      "場面": "ばめん",
-      "遠慮": "えんりょ",
-      "今日": "きょう",
-      "意見": "いけん",
-      "誰": "だれ",
-      "手": "て",
-      "挙": "あ",
-      "一人": "ひとり",
-      "目立": "めだ",
-      "思われるの": "おもわれるの",
-      "嫌": "いや",
-      "間違ってること": "まちがってること",
-      "流": "なが",
-      "正論": "せいろん",
-      "言": "い",
-      "悪くなる": "わるくなる",
-      "個人": "こじん",
-      "主張": "しゅちょう",
-      "全員": "ぜんいん",
       "波風": "なみかぜ",
-      "立": "た",
-      "終": "お",
-      "大事": "だいじ",
       "納得": "なっとく",
-      "荒れないこと": "あれないこと",
-      "最優先": "さいゆうせん",
-      "居酒屋": "いざかや",
-      "地元": "じもと",
-      "話": "はなし",
-      "半分": "はんぶん",
-      "分": "わ",
-      "途中": "とちゅう",
-      "入": "い",
-      "真面目": "まじめ",
-      "聞": "き",
-      "真顔": "まがお",
-      "最高": "さいこう",
-      "結論": "けつろん",
-      "急かしてくる": "せかしてくる",
-      "標準語": "ひょうじゅんご",
-      "教科書": "きょうかしょ",
-      "頭": "あたま",
-      "疲れる": "つかれる",
-      "喋りやすい": "しゃべりやすい",
+      "洗礼": "せんれい",
       "気取": "きど",
-      "毎日": "まいにち",
-      "電車": "でんしゃ",
-      "降": "お",
-      "瞬間": "しゅんかん",
-      "街": "まち",
       "上品": "じょうひん",
-      "遠回": "とおまわ",
-      "褒めてきたり": "ほめてきたり",
-      "断ってきたり": "ことわってきたり",
-      "裏": "うら",
-      "意味": "いみ",
-      "考えちゃう": "かんがえちゃう",
-      "本心": "ほんしん",
+      "遠回し": "とおまわし",
       "皮肉": "ひにく",
-      "一瞬": "いっしゅん",
-      "迷": "まよ",
-      "点": "てん",
-      "離": "はな",
-      "面白": "おもしろ",
-      "商店街": "しょうてんがい",
-      "服": "ふく",
-      "横": "よこ",
-      "半額": "はんがく",
-      "偉": "えら",
-      "値段": "ねだん",
-      "下品": "げひん",
-      "賢": "かしこ",
-      "考え方": "かんがえかた",
-      "地下街": "ちかがい",
-      "立": "た",
-      "止": "と",
+      "見栄": "みえ",
       "轢": "ひ",
       "信号": "しんごう",
-      "青": "あお",
-      "移動": "いどう",
-      "道": "みち",
       "親切": "しんせつ",
-      "教": "おし",
       "不思議": "ふしぎ",
-      "割": "わり",
-      "話題": "わだい",
-      "一緒": "いっしょ",
-      "食": "た",
-      "新作": "しんさく",
-      "期待": "きたい",
       "不味": "まず",
-      "出": "だ",
-      "普通": "ふつう",
-      "探": "さが",
-      "買": "か",
-      "見": "み",
-      "買": "か",
       "無難": "ぶなん",
-      "十分": "じゅうぶん",
-      "来週": "らいしゅう",
-      "金曜": "きんよう",
-      "予定": "よてい",
       "調整": "ちょうせい",
       "合流": "ごうりゅう",
       "適当": "てきとう",
       "厳": "きび",
-      "無理": "むり",
-      "時": "とき",
-      "気分": "きぶん",
-      "居心地いい": "いごこちいい",
-      "質問": "しつもん",
-      "崩": "くず"
+      "居心地": "いごこち"
     };
 
-    const ESCAPED_KEYS = Object.keys(RUBY_DICT).sort((a, b) => b.length - a.length);
-    const RUBY_REGEX = new RegExp(`(${ESCAPED_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "g");
+    const HARD_KEYS = Object.keys(HARD_RUBY_DICT).sort((a, b) => b.length - a.length);
+    const HARD_REGEX = new RegExp(
+      `(${HARD_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
+      "g"
+    );
 
-    function addRuby(text) {
+    let allRubyRevealed = false;
+
+    function addHardRuby(text) {
       if (!text) return "";
-      return text.replace(RUBY_REGEX, (match) => {
-        const reading = RUBY_DICT[match];
+      return text.replace(HARD_REGEX, (match) => {
+        const reading = HARD_RUBY_DICT[match];
         if (!reading) return match;
-        return `<ruby>${match}<rt>${reading}</rt></ruby>`;
+        const revealedClass = allRubyRevealed ? " revealed" : "";
+        return `<ruby class="ruby-tap${revealedClass}" title="クリックでルビ表示/非表示">${match}<rt>${reading}</rt></ruby>`;
       });
     }
 
     let currentCategory = "all";
     let currentIndex = 0;
     let blurMode = false;
-    let rubyMode = false;
     let fontSize = 22;
 
     const topicCard = document.getElementById("topicCard");
@@ -940,7 +768,7 @@
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
     const randomBtn = document.getElementById("randomBtn");
-    const toggleRubyBtn = document.getElementById("toggleRubyBtn");
+    const revealAllRubyBtn = document.getElementById("revealAllRubyBtn");
     const toggleBlurBtn = document.getElementById("toggleBlurBtn");
     const fontSmallerBtn = document.getElementById("fontSmallerBtn");
     const fontLargerBtn = document.getElementById("fontLargerBtn");
@@ -948,6 +776,27 @@
     function getFilteredTopics() {
       if (currentCategory === "all") return TOPICS;
       return TOPICS.filter((t) => t.category === currentCategory);
+    }
+
+    function bindRubyClickEvents() {
+      document.querySelectorAll(".ruby-tap").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          // ぼかしモード中にクリックされた場合はぼかし解除を優先
+          if (blurMode && el.closest("#dialogueList")) return;
+          e.stopPropagation();
+          el.classList.toggle("revealed");
+          syncRevealAllButtonState();
+        });
+      });
+    }
+
+    function syncRevealAllButtonState() {
+      const allTaps = document.querySelectorAll(".ruby-tap");
+      if (!allTaps.length) return;
+      const everyRevealed = Array.from(allTaps).every((el) => el.classList.contains("revealed"));
+      allRubyRevealed = everyRevealed;
+      revealAllRubyBtn.textContent = allRubyRevealed ? "難読ルビ：すべて隠す" : "難読ルビ：すべて開く";
+      revealAllRubyBtn.classList.toggle("active", allRubyRevealed);
     }
 
     function renderCard() {
@@ -961,11 +810,11 @@
 
       topicCard.innerHTML = `
         <div class="card-meta">
-          <span class="badge">${addRuby(item.category)}</span>
+          <span class="badge">${addHardRuby(item.category)}</span>
           <span class="counter">ネタ #${item.id}（${currentIndex + 1} / ${list.length}）</span>
         </div>
-        <h2 class="topic-title">${addRuby(item.title)}</h2>
-        <p class="situation">${addRuby("場面：" + item.situation)}</p>
+        <h2 class="topic-title">${addHardRuby(item.title)}</h2>
+        <p class="situation">${addHardRuby("場面：" + item.situation)}</p>
 
         <div class="dialogue-list ${blurClass}" id="dialogueList" title="${blurMode ? "クリックで文字を表示" : ""}">
           ${item.dialogue
@@ -973,7 +822,7 @@
               (d) => `
               <div class="line ${d.s.toLowerCase()}">
                 <span class="speaker">${d.s}</span>
-                <p class="utterance">${addRuby(d.t)}</p>
+                <p class="utterance">${addHardRuby(d.t)}</p>
               </div>
             `
             )
@@ -983,20 +832,20 @@
         <div class="bottom-grid">
           <div class="panel">
             <div class="panel-header">
-              <p class="section-label">${addRuby("口語・崩れポイント")}</p>
+              <p class="section-label">${addHardRuby("口語・崩れポイント")}</p>
               <button type="button" id="toggleNotesBtn" style="padding: 4px 12px; font-size: 0.8rem;">隠す</button>
             </div>
             <ul id="notesList">
-              ${item.notes.map((n) => `<li>${addRuby(n)}</li>`).join("")}
+              ${item.notes.map((n) => `<li>${addHardRuby(n)}</li>`).join("")}
             </ul>
           </div>
 
           <div class="panel">
             <div class="panel-header">
-              <p class="section-label">${addRuby("そのまま広げる質問")}</p>
+              <p class="section-label">${addHardRuby("そのまま広げる質問")}</p>
             </div>
             <ul>
-              ${item.questions.map((q) => `<li>${addRuby(q)}</li>`).join("")}
+              ${item.questions.map((q) => `<li>${addHardRuby(q)}</li>`).join("")}
             </ul>
           </div>
         </div>
@@ -1021,6 +870,8 @@
       }
 
       renderSidebarList(list);
+      bindRubyClickEvents();
+      syncRevealAllButtonState();
     }
 
     function renderSidebarList(list) {
@@ -1029,7 +880,7 @@
           (item, idx) => `
           <button type="button" class="list-item ${idx === currentIndex ? "current" : ""}" data-idx="${idx}">
             <span class="list-meta">#${item.id} · ${item.category}</span>
-            <span class="list-title">${addRuby(item.title)}</span>
+            <span class="list-title">${addHardRuby(item.title)}</span>
           </button>
         `
         )
@@ -1043,12 +894,6 @@
       });
     }
 
-    function updateRubyButton() {
-      document.body.classList.toggle("show-ruby", rubyMode);
-      toggleRubyBtn.textContent = rubyMode ? "ルビ：非表示" : "ルビ：表示";
-      toggleRubyBtn.classList.toggle("active", rubyMode);
-    }
-
     function updateBlurButton() {
       toggleBlurBtn.textContent = blurMode
         ? "耳だけで聞く：セリフを表示"
@@ -1056,9 +901,13 @@
       toggleBlurBtn.classList.toggle("active", blurMode);
     }
 
-    toggleRubyBtn.addEventListener("click", () => {
-      rubyMode = !rubyMode;
-      updateRubyButton();
+    revealAllRubyBtn.addEventListener("click", () => {
+      allRubyRevealed = !allRubyRevealed;
+      document.querySelectorAll(".ruby-tap").forEach((el) => {
+        el.classList.toggle("revealed", allRubyRevealed);
+      });
+      revealAllRubyBtn.textContent = allRubyRevealed ? "難読ルビ：すべて隠す" : "難読ルビ：すべて開く";
+      revealAllRubyBtn.classList.toggle("active", allRubyRevealed);
     });
 
     filterBar.querySelectorAll("button").forEach((btn) => {
