@@ -2353,7 +2353,7 @@
 
     const HARD_KEYS = Object.keys(HARD_RUBY_DICT).sort((a, b) => b.length - a.length);
     const HARD_REGEX = new RegExp(
-      `(${HARD_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\]/g, "\$&")).join("|")})`,
+      `(${HARD_KEYS.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`,
       "g"
     );
 
@@ -2599,4 +2599,4 @@
   </script>
 </body>
 </html>
-「index-v3_2.html」を表示しています。
+「index-v3_2_fixed.html」を表示しています。
